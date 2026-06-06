@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Amaan Hope</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .greet-row { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.6rem; }
+  .greet { font-family:var(--font-d); font-size:1.85rem; font-weight:600; }
+  .greet-row p { color:var(--ink-soft); margin-top:0.2rem; }
+  .stat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.4rem; }
+  @media(max-width:900px){ .stat-grid{ grid-template-columns:1fr 1fr; } }
+  .stat .ic { width:38px; height:38px; border-radius:var(--r-sm); display:grid; place-items:center; margin-bottom:0.7rem; }
+  .stat .ic svg { width:19px; height:19px; }
+  .grid-2 { display:grid; grid-template-columns:1.5fr 1fr; gap:1.3rem; align-items:start; }
+  @media(max-width:920px){ .grid-2{ grid-template-columns:1fr; } }
+  .panel-head { display:flex; align-items:center; justify-content:space-between; padding:1.1rem 1.35rem; border-bottom:1px solid var(--line); }
+  .panel-head h3 { font-family:var(--font-d); font-size:1.15rem; font-weight:600; display:flex; align-items:center; gap:0.55rem; }
+  .panel-head h3 svg { width:18px; height:18px; color:var(--primary); }
+  .panel-head a { font-size:0.82rem; font-weight:800; color:var(--primary-deep); }
+  /* chart */
+  .chart { display:flex; align-items:flex-end; gap:0.7rem; height:170px; padding:1.4rem 1.35rem 0.5rem; }
+  .chart .bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:0.5rem; height:100%; justify-content:flex-end; }
+  .chart .bar { width:100%; max-width:42px; border-radius:7px 7px 0 0; background:linear-gradient(180deg, var(--primary), var(--primary-deep)); position:relative; transition:height 0.5s var(--ease); }
+  .chart .bar.alt { background:linear-gradient(180deg, var(--gold), var(--gold-deep)); }
+  .chart .bar:hover::after { content:attr(data-v); position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:0.72rem; font-weight:800; color:var(--ink); background:var(--surface); border:1px solid var(--line); padding:1px 6px; border-radius:6px; white-space:nowrap; }
+  .chart .lbl { font-size:0.72rem; font-weight:800; color:var(--ink-faint); }
+  .chart-legend { display:flex; gap:1.2rem; padding:0 1.35rem 1.2rem; font-size:0.78rem; color:var(--ink-soft); font-weight:700; }
+  .chart-legend i { width:11px; height:11px; border-radius:3px; display:inline-block; margin-right:0.4rem; vertical-align:-1px; }
+  .mini-row { display:flex; align-items:center; gap:0.8rem; padding:0.8rem 1.35rem; border-bottom:1px solid var(--line); }
+  .mini-row:last-child { border-bottom:none; }
+  .mini-row .t { font-weight:800; font-size:0.85rem; color:var(--gold-deep); min-width:48px; font-variant-numeric:tabular-nums; }
+  .mini-row .col { line-height:1.3; min-width:0; }
+  .mini-row b { font-size:0.92rem; }
+  .mini-row small { color:var(--ink-faint); font-size:0.8rem; }
+  .barrow { display:flex; align-items:center; gap:0.8rem; padding:0.5rem 1.35rem; }
+  .barrow .bar { flex:1; height:9px; background:var(--surface-3); border-radius:99px; overflow:hidden; }
+  .barrow .bar > i { display:block; height:100%; border-radius:99px; }
+  .actions-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0.7rem; padding:1.1rem; }
+  .qa { display:flex; align-items:center; gap:0.7rem; padding:0.85rem; border:1px solid var(--line); border-radius:var(--r-md); font-weight:800; font-size:0.88rem; transition:all 0.15s; }
+  .qa:hover { border-color:var(--primary); background:var(--primary-soft); color:var(--primary-deep); transform:translateY(-1px); }
+  .qa .qi { width:34px; height:34px; border-radius:9px; display:grid; place-items:center; flex:none; }
+  .qa svg { width:18px; height:18px; }
+  .feed-item { display:flex; gap:0.8rem; padding:0.85rem 1.35rem; border-bottom:1px solid var(--line); }
+  .feed-item:last-child { border-bottom:none; }
+  .feed-item .fi { width:32px; height:32px; border-radius:50%; flex:none; display:grid; place-items:center; }
+  .feed-item .fi svg { width:15px; height:15px; }
+  .feed-item .col { line-height:1.4; }
+  .feed-item p { font-size:0.88rem; }
+  .feed-item p b { font-weight:800; }
+  .feed-item small { color:var(--ink-faint); font-size:0.76rem; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="greet-row">
+        <div>
+          <div class="greet">Assalamu alaikum, Raheem</div>
+          <p>Here's how both departments are doing — Saturday, 6 June 2026.</p>
+        </div>
+        <div class="row gap-1">
+          <a href="../index.html" class="btn btn-ghost btn-sm">View public site</a>
+          <a href="new-post.html" class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>New post</a>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="ic" style="background:var(--primary-soft);color:var(--primary-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div class="k">Appointments today</div>
+          <div class="v tnum">7 <small>booked</small></div>
+          <div class="meta">2 waiting · 1 pending</div>
+          <span class="trend up">+3</span>
+        </div>
+        <div class="stat">
+          <div class="ic" style="background:var(--gold-soft);color:var(--gold-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v6a4 4 0 008 0V3"/><circle cx="18" cy="16" r="3"/><path d="M14 9v3a4 4 0 01-8 0"/></svg></div>
+          <div class="k">Doctors this week</div>
+          <div class="v tnum">2 <small>of 9</small></div>
+          <div class="meta">Rabia · Imran</div>
+          <span class="trend flat">live</span>
+        </div>
+        <div class="stat">
+          <div class="ic" style="background:var(--clay-soft);color:var(--clay-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v6c0 1 2.5 3 6 3s6-2 6-3V9"/></svg></div>
+          <div class="k">Madrassah students</div>
+          <div class="v tnum">120</div>
+          <div class="meta">68 boys · 52 girls</div>
+          <span class="trend up">+6</span>
+        </div>
+        <div class="stat">
+          <div class="ic" style="background:var(--info-soft);color:var(--info)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <div class="k">Attendance today</div>
+          <div class="v tnum">87<small>%</small></div>
+          <div class="meta">104 of 120 present</div>
+          <span class="trend up">+4%</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- LEFT -->
+        <div class="col" style="gap:1.3rem">
+          <div class="card">
+            <div class="panel-head">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>Patients seen — last 7 clinic days</h3>
+              <span class="badge badge-ok"><span class="dot"></span>+12% vs prev</span>
+            </div>
+            <div class="chart" id="chart"></div>
+            <div class="chart-legend"><span><i style="background:var(--primary)"></i>This rotation</span></div>
+          </div>
+
+          <div class="card">
+            <div class="panel-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Today at the clinic</h3><a href="manager.html">Scheduler →</a></div>
+            <div id="todayList"></div>
+          </div>
+
+          <div class="card">
+            <div class="panel-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/></svg>Quick actions</h3></div>
+            <div class="actions-grid">
+              <a class="qa" href="new-post.html"><span class="qi" style="background:var(--clay-soft);color:var(--clay-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>Add a news post</a>
+              <a class="qa" href="new-user.html"><span class="qi" style="background:var(--primary-soft);color:var(--primary-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>Create an account</a>
+              <a class="qa" href="madrassah-register.html"><span class="qi" style="background:var(--gold-soft);color:var(--gold-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l10-4 10 4-10 4z"/></svg></span>Register a student</a>
+              <a class="qa" href="book.html"><span class="qi" style="background:var(--info-soft);color:var(--info)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4"/></svg></span>Book appointment</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col" style="gap:1.3rem">
+          <div class="card">
+            <div class="panel-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v6a4 4 0 008 0V3"/><circle cx="18" cy="16" r="3"/></svg>Upcoming visits</h3><a href="doctors.html">Manage →</a></div>
+            <div id="visitList"></div>
+          </div>
+
+          <div class="card">
+            <div class="panel-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l10-4 10 4-10 4z"/></svg>Madrassah snapshot</h3><a href="madrassah-attendance.html">Attendance →</a></div>
+            <div style="padding:0.8rem 0">
+              <div class="barrow"><span style="min-width:60px;font-size:0.84rem;font-weight:800">Nazra</span><div class="bar"><i style="width:91%;background:var(--primary)"></i></div><span class="faint tnum" style="font-size:0.8rem;font-weight:800">91%</span></div>
+              <div class="barrow"><span style="min-width:60px;font-size:0.84rem;font-weight:800">Qaida</span><div class="bar"><i style="width:84%;background:var(--clay)"></i></div><span class="faint tnum" style="font-size:0.8rem;font-weight:800">84%</span></div>
+              <div class="barrow"><span style="min-width:60px;font-size:0.84rem;font-weight:800">Hifz</span><div class="bar"><i style="width:96%;background:var(--gold)"></i></div><span class="faint tnum" style="font-size:0.8rem;font-weight:800">96%</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="panel-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Recent activity</h3></div>
+            <div id="feed"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>window.SHELL = { role:'admin', active:'admin.html', title:'Overview' };</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+  // chart
+  const data = [{d:'Mon',v:18},{d:'Tue',v:22},{d:'Wed',v:15},{d:'Thu',v:26},{d:'Fri',v:23},{d:'Sat',v:19},{d:'Sun',v:0}];
+  const max = Math.max(...data.map(x=>x.v));
+  document.getElementById('chart').innerHTML = data.map((x,i)=>`
+    <div class="bar-wrap"><div class="bar ${i===3?'alt':''}" data-v="${x.v} patients" style="height:${x.v? Math.max(8,(x.v/max)*100):3}%"></div><span class="lbl">${x.d}</span></div>`).join('');
+
+  const stColor = { confirmed:'badge-ok', waiting:'badge-warn', pending:'badge-neutral' };
+  document.getElementById('todayList').innerHTML = DATA.appointments.slice(0,4).map(a=>`
+    <div class="mini-row"><span class="t">${a.time}</span>
+      <div class="col grow"><b>${a.patient}</b><small>${a.age}y · ${a.gender==='M'?'Male':'Female'} · ${a.reason}</small></div>
+      <span class="badge ${stColor[a.status]}">${a.status}</span></div>`).join('');
+
+  document.getElementById('visitList').innerHTML = DATA.doctors.filter(d=>d.availability).map(d=>`
+    <div class="mini-row"><span class="avatar sm ${d.tone}">${d.initials}</span>
+      <div class="col grow"><b>${d.name}</b><small>${d.spec}</small></div>
+      <div class="col" style="text-align:right;line-height:1.3;flex:none"><b style="font-size:0.82rem;white-space:nowrap">${d.availability.range}</b>${d.availability.soon?'<small style="color:var(--primary-deep);font-weight:800">Soon</small>':'<small>Scheduled</small>'}</div></div>`).join('');
+
+  const feed = [
+    {ic:'check',tone:'ok',html:'<b>Saira</b> booked an appointment for Bushra Naz',t:'12 min ago'},
+    {ic:'cal',tone:'gold',html:'<b>Dr. Imran</b> published availability for 5–11 Jun',t:'1 hour ago'},
+    {ic:'user',tone:'clay',html:'<b>Qari Rehman</b> registered 2 new students',t:'3 hours ago'},
+    {ic:'post',tone:'info',html:'You published a post: <b>Eye-screening camp</b>',t:'Yesterday'},
+  ];
+  const fIc = { check:'<path d="M20 6L9 17l-5-5"/>', cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', user:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>', post:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>' };
+  const fBg = { ok:'background:var(--ok-soft);color:var(--ok)', gold:'background:var(--gold-soft);color:var(--gold-deep)', clay:'background:var(--clay-soft);color:var(--clay-deep)', info:'background:var(--info-soft);color:var(--info)' };
+  document.getElementById('feed').innerHTML = feed.map(f=>`
+    <div class="feed-item"><span class="fi" style="${fBg[f.tone]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">${fIc[f.ic]}</svg></span>
+      <div class="col"><p>${f.html}</p><small>${f.t}</small></div></div>`).join('');
+</script>
+</body>
+</html>

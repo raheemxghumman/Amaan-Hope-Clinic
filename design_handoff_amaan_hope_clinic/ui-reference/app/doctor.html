@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .greet { font-family: var(--font-d); font-size: 1.6rem; font-weight: 600; }
+  .visit-banner { position: relative; overflow: hidden; border-radius: var(--r-lg); padding: 1.4rem 1.6rem; background: linear-gradient(135deg, var(--primary-deep), var(--primary)); color: var(--on-primary); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 1.2rem 0 1.5rem; }
+  .visit-banner::after { content:""; position:absolute; inset:0; background: radial-gradient(400px 240px at 90% 130%, oklch(1 0 0 /0.14), transparent 60%); }
+  .visit-banner h3 { font-family: var(--font-d); font-size: 1.4rem; font-weight: 600; position: relative; }
+  .visit-banner p { opacity: 0.9; font-size: 0.92rem; position: relative; margin-top: 0.2rem; }
+  .visit-banner .weekstrip { position: relative; }
+  .visit-banner .weekstrip .d { background: oklch(1 0 0 / 0.15); color: oklch(1 0 0 / 0.7); }
+  .visit-banner .weekstrip .d.on { background: white; color: var(--primary-deep); }
+  .stat-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+  @media(max-width:760px){ .stat-grid{ grid-template-columns:1fr; } }
+  .appt { border:1px solid var(--line); border-radius: var(--r-md); margin-bottom: 0.7rem; overflow:hidden; background: var(--surface); transition: box-shadow 0.15s; }
+  .appt:hover { box-shadow: var(--sh-sm); }
+  .appt-head { display:flex; align-items:center; gap:0.9rem; padding: 0.9rem 1.1rem; cursor:pointer; }
+  .appt-head .t { font-weight:800; color:var(--clay-deep); min-width:54px; font-variant-numeric:tabular-nums; }
+  .appt-head .col { line-height:1.3; min-width:0; }
+  .appt-head b { font-size:0.96rem; }
+  .appt-head small { color: var(--ink-faint); font-size:0.82rem; }
+  .appt-head .chev { margin-left:auto; color:var(--ink-faint); transition: transform 0.2s; }
+  .appt.open .chev { transform: rotate(180deg); }
+  .appt-body { display:none; padding: 0 1.1rem 1.1rem 1.1rem; }
+  .appt.open .appt-body { display:block; }
+  .detail-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:0.7rem 1.5rem; padding: 1rem; background: var(--surface-2); border-radius: var(--r-md); }
+  .detail-grid .dk { font-size:0.7rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint); }
+  .detail-grid .dv { font-size:0.92rem; font-weight:600; margin-top:1px; }
+  .appt-actions { display:flex; gap:0.5rem; margin-top:0.8rem; flex-wrap:wrap; }
+  .section-title { margin: 1.6rem 0 0.9rem; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="greet">Assalamu alaikum, Dr. Rabia</div>
+
+      <div class="visit-banner">
+        <div>
+          <span class="badge" style="background:oklch(1 0 0 /0.2);color:white"><span class="dot" style="background:var(--gold)"></span>You are visiting this week</span>
+          <h3>2 – 8 June 2026</h3>
+          <p>General Medicine · 9:00 AM – 1:00 PM · Mon to Sat</p>
+        </div>
+        <div class="col" style="gap:0.5rem;align-items:flex-end">
+          <div class="weekstrip">
+            <span class="d on">M</span><span class="d on">T</span><span class="d on">W</span><span class="d on">T</span><span class="d on">F</span><span class="d on">S</span><span class="d">S</span>
+          </div>
+          <a href="doctor-availability.html" class="btn btn-clay btn-sm">Update availability</a>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><div class="k">This week's patients</div><div class="v tnum">23</div><div class="meta">Across 6 clinic days</div></div>
+        <div class="stat"><div class="k">Booked today</div><div class="v tnum">7</div><div class="meta">5 confirmed · 2 to arrive</div></div>
+        <div class="stat"><div class="k">Next free slot</div><div class="v" style="font-size:1.5rem">12:30 PM</div><div class="meta">Today, 30 May</div></div>
+      </div>
+
+      <div class="section-title" id="appts">
+        <h2>Today's appointments</h2>
+        <span class="badge badge-neutral">Fri, 30 May</span>
+      </div>
+      <p class="muted" style="margin-top:-0.4rem;margin-bottom:1rem;font-size:0.9rem">Booked by Saira (coordinator). Tap a patient to see full details.</p>
+      <div id="apptList"></div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>window.SHELL = { role:'doctor', active:'doctor.html', title:'My Dashboard' };</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+  const stColor = { confirmed:'badge-ok', waiting:'badge-warn', pending:'badge-neutral' };
+  const mine = DATA.appointments.filter(a => a.doctor==='Dr. Rabia Saleem');
+  document.getElementById('apptList').innerHTML = mine.map(a => `
+    <div class="appt">
+      <div class="appt-head">
+        <span class="t">${a.time}</span>
+        <span class="avatar sm ${a.gender==='F'?'clay':'info'}">${a.patient.split(' ').map(x=>x[0]).slice(0,2).join('')}</span>
+        <div class="col grow"><b>${a.patient}</b><small>${a.age}y · ${a.gender==='M'?'Male':'Female'} · ${a.reason}</small></div>
+        <span class="badge ${stColor[a.status]}">${a.status}</span>
+        <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="appt-body">
+        <div class="detail-grid">
+          <div><div class="dk">Patient</div><div class="dv">${a.patient}</div></div>
+          <div><div class="dk">Age / Gender</div><div class="dv">${a.age} years · ${a.gender==='M'?'Male':'Female'}</div></div>
+          <div><div class="dk">Reason for visit</div><div class="dv">${a.reason}</div></div>
+          <div><div class="dk">Contact</div><div class="dv">${a.phone}</div></div>
+        </div>
+        <div class="appt-actions">
+          <button class="btn btn-primary btn-sm" onclick="toast('Marked as seen')">Mark as seen</button>
+          <button class="btn btn-ghost btn-sm" onclick="toast('Notes saved')">Add notes</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  document.querySelectorAll('.appt-head').forEach(h => h.addEventListener('click', () => h.parentElement.classList.toggle('open')));
+</script>
+</body>
+</html>

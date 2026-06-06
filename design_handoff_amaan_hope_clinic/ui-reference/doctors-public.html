@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Doctors — Amaan Hope</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/public.css">
+<script src="assets/theme.js"></script>
+</head>
+<body data-page="doctors">
+<header id="site-header"></header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Our volunteers in medicine</span>
+    <h1>The doctors who <em>give their time</em></h1>
+    <p class="lead">Nine doctors from our extended family rotate home through the year to run the clinic — across many specialties, all without charge.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="statline" style="justify-content:center;margin-bottom:2.6rem;text-align:center">
+      <div><div class="v tnum">9</div><div class="l">Doctors</div></div>
+      <div><div class="v tnum">8</div><div class="l">Specialties</div></div>
+      <div><div class="v tnum">3,400+</div><div class="l">Patients treated</div></div>
+    </div>
+    <div class="grid-4" id="docGrid"></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Are you a doctor who'd like to help?</h2>
+      <p>If you have roots in Laar or simply want to give your time, we'd be honoured to have you join the rotation.</p>
+      <a href="contact.html" class="btn btn-gold btn-lg">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  document.getElementById('docGrid').innerHTML = DATA.doctors.map(d=>`
+    <div class="doc-card">
+      <span class="avatar lg ${d.tone} ${d.availability&&d.availability.soon?'ring':''}">${d.initials}</span>
+      <b>${d.name}</b>
+      <div class="spec">${d.spec}</div>
+      <div class="deg">${d.degree}</div>
+      <div style="margin-top:0.9rem">${d.availability ? (d.availability.soon?'<span class="badge badge-ok"><span class="dot"></span>Visiting soon</span>':'<span class="badge badge-neutral">Scheduled '+d.availability.range.split(' ').slice(-1)[0]+'</span>') : '<span class="badge badge-neutral">No dates yet</span>'}</div>
+    </div>`).join('');
+</script>
+</body>
+</html>

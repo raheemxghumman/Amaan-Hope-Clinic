@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amaan Hope Clinic — Free healthcare in Laar</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/public.css">
+<script src="assets/theme.js"></script>
+<style>
+  .hero { position: relative; overflow: hidden; }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1; background: radial-gradient(1100px 540px at 80% -10%, var(--primary-soft), transparent 58%), radial-gradient(760px 460px at 6% 112%, var(--gold-soft), transparent 60%); opacity: 0.92; }
+  .hero-grid { display:grid; grid-template-columns: 1.05fr 0.95fr; gap:3.2rem; align-items:center; padding: 4.6rem 0 4rem; }
+  @media (max-width:920px){ .hero-grid { grid-template-columns:1fr; gap:2.4rem; padding:2.8rem 0 2.4rem; } }
+  .hero h1 { font-family: var(--font-d); font-size: clamp(2.6rem, 6vw, 4.3rem); font-weight: 500; letter-spacing:-0.022em; line-height:1.03; margin-top:0.9rem; }
+  .hero h1 em { font-style: italic; color: var(--primary-deep); }
+  .hero p.lead { font-size:1.18rem; color: var(--ink-soft); margin-top:1.3rem; max-width:31rem; line-height:1.62; }
+  .hero-cta { display:flex; gap:0.8rem; margin-top:2rem; flex-wrap:wrap; }
+  .hero-stats { display:flex; gap:2.4rem; margin-top:2.8rem; flex-wrap:wrap; }
+  .hero-stats .v { font-family: var(--font-d); font-size:2.3rem; font-weight:600; color: var(--ink); line-height:1; }
+  .hero-stats .l { font-size:0.82rem; color: var(--ink-soft); margin-top:0.35rem; font-weight:700; }
+  .hero-art { position: relative; }
+  .hero-art .ph { border-radius: var(--r-2xl); aspect-ratio: 4/5; box-shadow: var(--sh-lg); }
+  .hero-float { position:absolute; background: var(--surface); border:1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-md); padding:0.9rem 1.1rem; display:flex; align-items:center; gap:0.7rem; }
+  .hero-float.tl { top:1.4rem; left:-1.4rem; }
+  .hero-float.br { bottom:1.7rem; right:-1.2rem; }
+  @media (max-width:520px){ .hero-float.tl { left:0.4rem; } .hero-float.br { right:0.4rem; } }
+  .pillars { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; }
+  @media (max-width:760px){ .pillars { grid-template-columns:1fr; } }
+  .sec-link { font-weight:800; font-size:0.9rem; color: var(--primary-deep); display:inline-flex; align-items:center; gap:0.4rem; }
+  .sec-link svg { width:16px; height:16px; transition: transform 0.2s; }
+  .sec-link:hover svg { transform: translateX(3px); }
+</style>
+</head>
+<body data-page="home">
+<header id="site-header"></header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Laar Village · near Multan, Pakistan</span>
+      <h1>Free healthcare, <em>given with care</em>.</h1>
+      <p class="lead">A family-run charity serving our village — a volunteer clinic where visiting doctors treat patients at no cost. Alongside it, we run a small evening madrassah for the children of Laar.</p>
+      <div class="hero-cta">
+        <a href="donate.html" class="btn btn-gold btn-lg">Support our work</a>
+        <a href="availability.html" class="btn btn-ghost btn-lg">See doctor availability</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="v tnum">9</div><div class="l">Volunteer doctors</div></div>
+        <div><div class="v tnum">3,400+</div><div class="l">Patients treated</div></div>
+        <div><div class="v tnum">120</div><div class="l">Madrassah students</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="ph ph-green">PHOTO — clinic / community<br>(drop a real photo here)</div>
+      <div class="hero-float tl">
+        <span class="avatar gold sm">RS</span>
+        <div class="col" style="line-height:1.2">
+          <b style="font-size:0.86rem">Dr. Rabia is in</b>
+          <small class="faint" style="font-size:0.76rem">This week · General Medicine</small>
+        </div>
+      </div>
+      <div class="hero-float br"><span class="badge badge-ok"><span class="dot"></span>Always free</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="section">
+  <div class="wrap">
+    <div class="head-center">
+      <span class="eyebrow no-rule" style="justify-content:center">What we do</span>
+      <h2>Two departments, one intention</h2>
+      <p>Run entirely by our family and local volunteers. Every rupee and every hour goes directly to the people of Laar.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ic" style="background:var(--primary-soft);color:var(--primary-deep)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>The Charity Clinic</h3>
+        <p>Doctors from our family travel home in rotation to run free clinics. Visits are scheduled ahead so patients always know who is coming and when.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Free consultations &amp; basic medicines</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Appointments booked by our coordinator</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Specialists across many fields</li>
+        </ul>
+        <a href="availability.html" class="sec-link" style="margin-top:1.3rem">View availability <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="pillar">
+        <div class="ic" style="background:var(--gold-soft);color:var(--gold-deep)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v6c0 1 2.5 3 6 3s6-2 6-3V9"/></svg>
+        </div>
+        <h3>The Madrassah</h3>
+        <p>Each evening, children of the village gather at the mosque to learn the Qur'an, tajweed and Islamic manners from our teachers — warmly, and without fees.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Qur'an, Nazra &amp; Hifz programs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Daily attendance tracked for every child</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Open to all village children</li>
+        </ul>
+        <a href="about.html" class="sec-link" style="margin-top:1.3rem">Learn more about us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABILITY PREVIEW -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-title">
+      <div><span class="eyebrow">Live from the clinic</span><h2 class="serif" style="font-size:clamp(1.8rem,4vw,2.4rem);margin-top:0.4rem">Doctors coming soon</h2></div>
+      <a href="availability.html" class="sec-link hide-mobile">Full schedule <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="grid-3" id="availPreview"></div>
+  </div>
+</section>
+
+<!-- NEWS PREVIEW -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-title">
+      <div><span class="eyebrow">News &amp; events</span><h2 class="serif" style="font-size:clamp(1.8rem,4vw,2.4rem);margin-top:0.4rem">From the community</h2></div>
+      <a href="news.html" class="sec-link hide-mobile">All news <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="grid-3" id="newsPreview"></div>
+  </div>
+</section>
+
+<!-- DONATE CTA -->
+<section class="section tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <span class="badge badge-gold" style="background:oklch(1 0 0 /0.16);color:#fff">Sadaqah Jariyah</span>
+      <h2 style="margin-top:0.8rem">Help us keep care free</h2>
+      <p>Your support buys medicines for the clinic and books for the madrassah. Every contribution stays in Laar.</p>
+      <a href="donate.html" class="btn btn-gold btn-lg">Donate now</a>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  document.getElementById('availPreview').innerHTML = DATA.doctors.filter(d=>d.availability).slice(0,3).map(d=>{
+    const a=d.availability;
+    return `<div class="avail-card ${a.soon?'soon':''}">
+      <div class="avail-top"><span class="avatar ${d.tone}">${d.initials}</span><div class="col"><b>${d.name}</b><small>${d.spec}</small></div></div>
+      <div class="avail-when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${a.range}</div>
+      <div class="avail-spec">${a.days} · ${a.hours}</div>
+      <div style="margin-top:0.9rem">${a.soon?'<span class="badge badge-ok"><span class="dot"></span>Visiting soon</span>':'<span class="badge badge-neutral">Scheduled</span>'}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('newsPreview').innerHTML = DATA.posts.map(p=>`
+    <a class="post-card" href="news.html">
+      <div class="ph">${p.photo}</div>
+      <div class="pb"><span class="badge badge-clay" style="align-self:flex-start">${p.tag}</span>
+        <h3>${p.title}</h3><p>${p.excerpt}</p>
+        <div class="post-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${p.date}</div>
+      </div>
+    </a>`).join('');
+</script>
+</body>
+</html>

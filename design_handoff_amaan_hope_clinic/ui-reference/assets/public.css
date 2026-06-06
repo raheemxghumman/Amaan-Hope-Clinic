@@ -1,0 +1,103 @@
+/* ============================================================
+   AMAAN HOPE — public site styles (nav, footer, shared blocks)
+   Loaded after styles.css on public pages.
+   ============================================================ */
+
+/* ---------------- NAV ---------------- */
+.nav { position: sticky; top: 0; z-index: 50; background: var(--topbar-bg); backdrop-filter: blur(16px); border-bottom: 1px solid transparent; transition: border-color 0.3s, background 0.4s var(--ease); }
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+.nav-links { display: flex; align-items: center; gap: 0.3rem; }
+.nav-links a { font-weight: 700; font-size: 0.9rem; color: var(--ink-soft); padding: 0.5rem 0.8rem; border-radius: var(--r-pill); transition: all 0.15s; }
+.nav-links a:hover { color: var(--primary-deep); background: var(--surface-2); }
+.nav-links a.on { color: var(--primary-deep); background: var(--primary-soft); }
+.nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+.nav-burger { display: none; width: 40px; height: 40px; border-radius: var(--r-pill); place-items: center; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+.nav-drawer { display: none; }
+@media (max-width: 940px) {
+  .nav-links { display: none; }
+  .nav-burger { display: grid; }
+  .nav-drawer { display: flex; flex-direction: column; gap: 2px; padding: 0 1.6rem 1rem; max-height: 0; overflow: hidden; transition: max-height 0.3s var(--ease), padding 0.3s; }
+  .nav-drawer.open { max-height: 460px; padding-top: 0.4rem; border-top: 1px solid var(--line); }
+  .nav-drawer a { font-weight: 700; font-size: 0.95rem; color: var(--ink); padding: 0.7rem 0.6rem; border-radius: var(--r-sm); }
+  .nav-drawer a.on { color: var(--primary-deep); background: var(--primary-soft); }
+}
+
+/* ---------------- FOOTER ---------------- */
+.site-footer { background: oklch(0.205 0.018 168); color: oklch(0.86 0.012 100); padding: 3.6rem 0 2rem; margin-top: 0; }
+[data-theme="dark"] .site-footer { background: oklch(0.155 0.012 168); border-top: 1px solid var(--line); }
+.foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 2rem; }
+@media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 1.8rem; } }
+@media (max-width: 480px) { .foot-grid { grid-template-columns: 1fr; } }
+.site-footer h4 { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(0.68 0.02 90); margin-bottom: 1rem; font-weight: 900; }
+.site-footer a { color: oklch(0.82 0.012 100); font-size: 0.92rem; display: block; padding: 0.26rem 0; transition: color 0.15s; }
+.site-footer a:hover { color: var(--gold); }
+.site-footer .logo-word b { color: #fff; }
+.site-footer .logo-word span { color: var(--gold); }
+.foot-about { color: oklch(0.74 0.012 100); font-size: 0.92rem; max-width: 22rem; line-height: 1.6; }
+.foot-social { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
+.foot-social a { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; padding: 0; background: oklch(1 0 0 / 0.07); color: oklch(0.85 0.01 100); }
+.foot-social a:hover { background: var(--gold); color: oklch(0.2 0.04 70); }
+.foot-social svg { width: 17px; height: 17px; }
+.foot-contact li { display: flex; gap: 0.6rem; font-size: 0.92rem; margin-bottom: 0.65rem; align-items: flex-start; color: oklch(0.82 0.012 100); }
+.foot-contact svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--gold); }
+.foot-bot { border-top: 1px solid oklch(1 0 0 / 0.1); margin-top: 2.8rem; padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-size: 0.82rem; color: oklch(0.6 0.012 100); }
+
+/* ---------------- Shared cards across public pages ---------------- */
+/* doctor availability card */
+.avail-card { padding: 1.35rem; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); transition: all 0.2s var(--ease); }
+.avail-card:hover { box-shadow: var(--sh-md); transform: translateY(-3px); }
+.avail-card.soon { border-color: var(--primary-mid); background: linear-gradient(180deg, var(--primary-soft), var(--surface) 62%); }
+.avail-top { display: flex; gap: 0.8rem; align-items: center; }
+.avail-top .col { line-height: 1.25; min-width: 0; }
+.avail-top b { font-size: 1rem; }
+.avail-top small { color: var(--ink-faint); font-size: 0.8rem; }
+.avail-when { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-weight: 800; font-size: 0.92rem; }
+.avail-when svg { width: 16px; height: 16px; color: var(--gold-deep); }
+.avail-spec { font-size: 0.84rem; color: var(--ink-soft); margin-top: 0.55rem; }
+
+/* post card */
+.post-card { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); transition: all 0.2s var(--ease); display: flex; flex-direction: column; }
+.post-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); }
+.post-card .ph { aspect-ratio: 16/10; }
+.post-card .pb { padding: 1.2rem 1.3rem 1.45rem; display: flex; flex-direction: column; flex: 1; }
+.post-card h3 { font-family: var(--font-d); font-size: 1.3rem; font-weight: 600; margin-top: 0.6rem; line-height: 1.18; }
+.post-card p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 0.5rem; line-height: 1.55; flex: 1; }
+.post-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--ink-faint); margin-top: 1.1rem; }
+.post-meta svg { width: 14px; height: 14px; }
+
+/* doctor profile card */
+.doc-card { text-align: center; padding: 1.8rem 1.1rem; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); transition: all 0.2s var(--ease); }
+.doc-card:hover { box-shadow: var(--sh-md); transform: translateY(-3px); }
+.doc-card .avatar { margin: 0 auto 1rem; }
+.doc-card b { font-size: 1.04rem; display: block; }
+.doc-card .spec { color: var(--gold-deep); font-weight: 800; font-size: 0.8rem; margin-top: 0.15rem; }
+.doc-card .deg { color: var(--ink-faint); font-size: 0.8rem; margin-top: 0.45rem; }
+
+/* grids */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+@media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+/* feature pillars */
+.pillar { padding: 1.9rem; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); }
+.pillar .ic { width: 54px; height: 54px; border-radius: var(--r-md); display: grid; place-items: center; margin-bottom: 1.1rem; }
+.pillar .ic svg { width: 26px; height: 26px; }
+.pillar h3 { font-family: var(--font-d); font-size: 1.5rem; font-weight: 600; }
+.pillar p { color: var(--ink-soft); margin-top: 0.6rem; line-height: 1.6; }
+.pillar ul { margin-top: 1.1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.pillar li { display: flex; gap: 0.6rem; font-size: 0.92rem; align-items: flex-start; }
+.pillar li svg { width: 17px; height: 17px; color: var(--primary); flex: none; margin-top: 3px; }
+
+/* CTA band */
+.cta-band { position: relative; overflow: hidden; border-radius: var(--r-2xl); padding: 3.4rem; background: linear-gradient(135deg, var(--primary-deep), var(--primary)); color: var(--on-primary); text-align: center; }
+.cta-band::after { content: ""; position: absolute; inset: 0; background: radial-gradient(520px 320px at 85% 120%, oklch(1 0 0 / 0.14), transparent 60%); }
+.cta-band > * { position: relative; }
+.cta-band h2 { font-family: var(--font-d); font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 500; }
+.cta-band p { max-width: 34rem; margin: 0.9rem auto 1.9rem; opacity: 0.92; }
+
+/* stat band */
+.statline { display: flex; gap: 2.4rem; flex-wrap: wrap; }
+.statline .v { font-family: var(--font-d); font-size: 2.3rem; font-weight: 600; line-height: 1; color: var(--ink); }
+.statline .l { font-size: 0.84rem; color: var(--ink-soft); margin-top: 0.35rem; font-weight: 700; }

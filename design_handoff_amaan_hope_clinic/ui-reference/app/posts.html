@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posts — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .post-list { display:flex; flex-direction:column; gap:0.9rem; }
+  .post-item { display:flex; gap:1rem; align-items:center; padding:0.9rem; border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); }
+  .post-item .ph { width:96px; height:72px; border-radius:var(--r-sm); flex:none; font-size:0.62rem; }
+  .post-item .col { line-height:1.35; min-width:0; flex:1; }
+  .post-item b { font-family:var(--font-d); font-size:1.05rem; font-weight:600; }
+  .post-item p { color:var(--ink-soft); font-size:0.85rem; margin-top:0.2rem; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+  .post-item .meta { font-size:0.76rem; color:var(--ink-faint); margin-top:0.4rem; display:flex; gap:0.8rem; align-items:center; flex-wrap:wrap; }
+  .post-acts { display:flex; gap:0.3rem; flex:none; }
+  .icon-btn { padding:0.5rem; color:var(--ink-faint); border-radius:8px; }
+  .icon-btn:hover { background:var(--surface-2); color:var(--ink); }
+  .icon-btn.del:hover { background:var(--danger-soft); color:var(--danger); }
+  @media(max-width:560px){ .post-item .ph { display:none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="section-title">
+        <div><h2 class="serif">News posts</h2><p class="faint" style="font-size:0.88rem">Stories shown on the public homepage.</p></div>
+        <a href="new-post.html" class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>New post</a>
+      </div>
+      <div class="post-list" id="postList"></div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>window.SHELL = { role:'admin', active:'posts.html', title:'Posts' };</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+  document.getElementById('postList').innerHTML = DATA.posts.map(p => `
+    <div class="post-item">
+      <div class="ph">${p.photo}</div>
+      <div class="col">
+        <span class="badge badge-clay" style="align-self:flex-start;margin-bottom:0.3rem">${p.tag}</span>
+        <b>${p.title}</b>
+        <p>${p.excerpt}</p>
+        <div class="meta"><span>${p.date}</span><span class="badge badge-ok" style="font-size:0.66rem"><span class="dot"></span>Published</span></div>
+      </div>
+      <div class="post-acts">
+        <button class="icon-btn" title="Edit" onclick="toast('Edit post')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg></button>
+        <button class="icon-btn del" title="Delete" onclick="if(confirm('Delete this post?')){this.closest('.post-item').remove();toast('Post deleted')}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg></button>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>

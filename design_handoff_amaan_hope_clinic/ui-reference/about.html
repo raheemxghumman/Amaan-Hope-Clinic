@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Amaan Hope</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/public.css">
+<script src="assets/theme.js"></script>
+<style>
+  .about-hero { display:grid; grid-template-columns:1.05fr 0.95fr; gap:3rem; align-items:center; }
+  @media(max-width:880px){ .about-hero{ grid-template-columns:1fr; gap:2rem; } }
+  .about-hero .ph { aspect-ratio:5/4; border-radius:var(--r-2xl); box-shadow:var(--sh-lg); }
+  .story { max-width:48rem; }
+  .story p { font-size:1.08rem; line-height:1.75; color:var(--ink-soft); margin-top:1.1rem; }
+  .story p .lead-in { color:var(--ink); font-weight:700; }
+  .values { display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; }
+  @media(max-width:760px){ .values{ grid-template-columns:1fr; } }
+  .value { padding:1.7rem; border-radius:var(--r-lg); border:1px solid var(--line); background:var(--surface); }
+  .value .ic { width:48px; height:48px; border-radius:var(--r-md); display:grid; place-items:center; margin-bottom:1rem; background:var(--primary-soft); color:var(--primary-deep); }
+  .value .ic svg { width:23px; height:23px; }
+  .value h3 { font-family:var(--font-d); font-size:1.3rem; font-weight:600; }
+  .value p { color:var(--ink-soft); margin-top:0.5rem; font-size:0.94rem; line-height:1.6; }
+  .timeline { max-width:46rem; margin:0 auto; }
+  .tl-item { display:grid; grid-template-columns:90px 1fr; gap:1.5rem; padding-bottom:2rem; position:relative; }
+  .tl-item::before { content:""; position:absolute; left:99px; top:8px; bottom:-8px; width:2px; background:var(--line); }
+  .tl-item:last-child::before { display:none; }
+  .tl-item .yr { font-family:var(--font-d); font-size:1.4rem; font-weight:600; color:var(--primary-deep); text-align:right; position:relative; }
+  .tl-item .yr::after { content:""; position:absolute; right:-11px; top:7px; width:13px; height:13px; border-radius:50%; background:var(--primary); border:3px solid var(--paper); }
+  .tl-item .body b { font-size:1.02rem; }
+  .tl-item .body p { color:var(--ink-soft); font-size:0.92rem; margin-top:0.3rem; line-height:1.55; }
+</style>
+</head>
+<body data-page="about">
+<header id="site-header"></header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="about-hero">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h1>Built by one family, <em>for a whole village</em>.</h1>
+        <p class="lead">What began as a doctor in the family treating neighbours on visits home has grown into a year-round clinic and an evening madrassah — all free, all run on trust.</p>
+        <div class="statline" style="margin-top:2rem">
+          <div><div class="v tnum">12</div><div class="l">Years serving Laar</div></div>
+          <div><div class="v tnum">16</div><div class="l">Family &amp; volunteers</div></div>
+          <div><div class="v tnum">100%</div><div class="l">Free, always</div></div>
+        </div>
+      </div>
+      <div class="ph ph-green">PHOTO — the family / clinic exterior</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="story" style="margin:0 auto;text-align:center">
+      <span class="eyebrow no-rule" style="justify-content:center">Why we exist</span>
+      <h2 class="serif" style="font-size:clamp(1.8rem,4vw,2.5rem);margin-top:0.6rem">A duty of care, close to home</h2>
+    </div>
+    <div class="story" style="margin:1.6rem auto 0;text-align:center">
+      <p><span class="lead-in">Laar is a small village where the nearest free hospital is hours away.</span> When the doctors of our family qualified, they began coming home in rotation to see whoever needed care — at no cost, no questions asked.</p>
+      <p>The madrassah grew alongside it. After Asr, the same building that hosts the clinic fills with children learning to read the Qur'an. Care for the body and care for the soul, under one roof.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="head-center">
+      <span class="eyebrow no-rule" style="justify-content:center">What guides us</span>
+      <h2>Our values</h2>
+    </div>
+    <div class="values">
+      <div class="value">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.5-1.5 3-3.3 3-5.5A4.5 4.5 0 0012 5 4.5 4.5 0 002 8.5c0 2.2 1.5 4 3 5.5l7 7z"/></svg></div>
+        <h3>Free, with dignity</h3>
+        <p>No one is turned away and no one is made to feel small. Every patient and child is treated as family.</p>
+      </div>
+      <div class="value">
+        <div class="ic" style="background:var(--gold-soft);color:var(--gold-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
+        <h3>Sincere &amp; transparent</h3>
+        <p>Donations go directly to medicines, books and care. We account for every contribution to our community.</p>
+      </div>
+      <div class="value">
+        <div class="ic" style="background:var(--clay-soft);color:var(--clay-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3>Rooted in community</h3>
+        <p>Built and sustained by the people of Laar themselves — neighbours helping neighbours, generation to generation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head-center">
+      <span class="eyebrow no-rule" style="justify-content:center">How we grew</span>
+      <h2>Our journey</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="yr">2014</div><div class="body"><b>The first visits</b><p>A doctor in the family begins seeing patients for free during trips home to Laar.</p></div></div>
+      <div class="tl-item"><div class="yr">2017</div><div class="body"><b>A permanent room</b><p>A dedicated clinic room opens with a small donated pharmacy cabinet.</p></div></div>
+      <div class="tl-item"><div class="yr">2019</div><div class="body"><b>The madrassah begins</b><p>Evening Qur'an classes start for village children, taught by volunteer teachers.</p></div></div>
+      <div class="tl-item"><div class="yr">2023</div><div class="body"><b>A rotation of doctors</b><p>Nine doctors from the extended family now schedule visits across the year.</p></div></div>
+      <div class="tl-item"><div class="yr">2026</div><div class="body"><b>Going digital</b><p>This platform launches — availability, appointments and attendance, all in one place.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Be part of the story</h2>
+      <p>Whether you give, volunteer or simply spread the word — you keep this care alive.</p>
+      <div class="row gap-1" style="justify-content:center;flex-wrap:wrap">
+        <a href="donate.html" class="btn btn-gold btn-lg">Donate</a>
+        <a href="volunteers.html" class="btn btn-ghost btn-lg" style="background:oklch(1 0 0 /0.12);color:#fff;border-color:oklch(1 0 0 /0.25)">Meet our volunteers</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctors & Availability — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+  @media(max-width:760px){ .stat-grid{ grid-template-columns:1fr; } }
+  .doc-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.1rem; }
+  @media(max-width:760px){ .doc-grid{ grid-template-columns:1fr; } }
+  .doc-card { padding:1.3rem; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--surface); }
+  .doc-card.soon { border-color:var(--primary-mid); }
+  .doc-card .top { display:flex; align-items:center; gap:0.9rem; }
+  .doc-card .col { line-height:1.3; min-width:0; }
+  .doc-card b { font-size:1.02rem; }
+  .doc-card small { color:var(--clay-deep); font-weight:700; font-size:0.82rem; }
+  .doc-card .deg { color:var(--ink-faint); font-size:0.8rem; }
+  .avail-box { margin-top:1rem; padding:0.9rem 1rem; border-radius:var(--r-md); background:var(--surface-2); }
+  .avail-box.active { background:var(--primary-soft); }
+  .avail-box .when { display:flex; align-items:center; gap:0.5rem; font-weight:800; font-size:0.92rem; }
+  .avail-box .when svg { width:16px;height:16px;color:var(--clay-deep); }
+  .avail-box .sub { font-size:0.82rem; color:var(--ink-soft); margin-top:0.3rem; }
+  .avail-box.none { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; color:var(--ink-faint); font-size:0.86rem; font-style:italic; }
+  .filter-tabs { display:flex; gap:0.5rem; margin-bottom:1.2rem; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="stat-grid">
+        <div class="stat"><div class="k">Registered doctors</div><div class="v tnum">9</div><div class="meta">Across 8 specialties</div></div>
+        <div class="stat"><div class="k">Visiting soon</div><div class="v tnum">2</div><div class="meta">Within the next 2 weeks</div></div>
+        <div class="stat"><div class="k">Scheduled ahead</div><div class="v tnum">2</div><div class="meta">Jul &amp; Aug 2026</div></div>
+      </div>
+
+      <div class="section-title"><h2 class="serif">Doctors &amp; availability</h2></div>
+      <div class="filter-tabs seg">
+        <button class="on" data-f="all">All doctors</button>
+        <button data-f="avail">Has availability</button>
+        <button data-f="none">No upcoming visit</button>
+      </div>
+      <div class="doc-grid" id="docGrid"></div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>
+  const u = (localStorage.getItem('ahc_user')||'raheem');
+  const roleMap = { raheem:'admin', saira:'manager', 'qari.rehman':'teacher', rabia:'doctor', imran:'doctor' };
+  window.SHELL = { role: roleMap[u]||'admin', active:'doctors.html', title:'Doctors & Availability' };
+</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+  const isManager = (roleMap[u]||'admin')==='manager';
+  function render(filter){
+    const list = DATA.doctors.filter(d => filter==='all' ? true : filter==='avail' ? d.availability : !d.availability);
+    document.getElementById('docGrid').innerHTML = list.map(d => {
+      const a = d.availability;
+      const availBox = a ? `
+        <div class="avail-box ${a.soon?'active':''}">
+          <div class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${a.range} ${a.soon?'<span class="badge badge-ok" style="margin-left:auto"><span class="dot"></span>Soon</span>':''}</div>
+          <div class="sub">${a.days} · ${a.hours}</div>
+          ${isManager?'<a href="book.html" class="btn btn-soft btn-sm" style="margin-top:0.7rem">Book into this visit</a>':''}
+        </div>` : `
+        <div class="avail-box none">No upcoming visit declared ${isManager?'':'<button class="btn btn-ghost btn-sm" onclick="toast(\\'Reminder sent to doctor\\')">Request dates</button>'}</div>`;
+      return `<div class="doc-card ${a&&a.soon?'soon':''}">
+        <div class="top">
+          <span class="avatar lg ${d.tone}">${d.initials}</span>
+          <div class="col grow"><b>${d.name}</b><small>${d.spec}</small><div class="deg">${d.degree}</div></div>
+        </div>
+        ${availBox}
+      </div>`;
+    }).join('');
+  }
+  render('all');
+  document.querySelectorAll('.filter-tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filter-tabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); render(b.dataset.f);
+  }));
+</script>
+</body>
+</html>

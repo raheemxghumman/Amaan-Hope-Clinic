@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scheduler — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .stat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }
+  @media(max-width:900px){ .stat-grid{ grid-template-columns:1fr 1fr; } }
+  .sched { display:grid; grid-template-columns: 280px 1fr; gap:1.4rem; align-items:start; }
+  @media(max-width:880px){ .sched{ grid-template-columns:1fr; } }
+  .doc-pick { display:flex; flex-direction:column; gap:0.5rem; }
+  .doc-opt { display:flex; align-items:center; gap:0.7rem; padding:0.7rem 0.8rem; border:1px solid var(--line); border-radius:var(--r-md); cursor:pointer; transition:all 0.15s; background:var(--surface); width:100%; text-align:left; }
+  .doc-opt:hover { border-color:var(--primary); }
+  .doc-opt.on { border-color:var(--primary); background:var(--primary-soft); box-shadow: inset 3px 0 0 var(--primary); }
+  .doc-opt .col { line-height:1.25; min-width:0; }
+  .doc-opt b { font-size:0.9rem; }
+  .doc-opt small { color:var(--ink-faint); font-size:0.78rem; }
+  .daybar { display:flex; gap:0.4rem; overflow-x:auto; padding-bottom:0.3rem; margin-bottom:1rem; }
+  .daybar button { flex:none; padding:0.5rem 0.85rem; border-radius:var(--r-md); border:1px solid var(--line); background:var(--surface); font-weight:700; font-size:0.84rem; color:var(--ink-soft); text-align:center; line-height:1.3; }
+  .daybar button.on { background:var(--primary); color:white; border-color:var(--primary); }
+  .daybar button small { display:block; font-size:0.7rem; opacity:0.8; font-weight:600; }
+  .slot { display:flex; align-items:center; gap:0.9rem; padding:0.75rem 1rem; border:1px solid var(--line); border-radius:var(--r-md); margin-bottom:0.55rem; transition:all 0.15s; }
+  .slot .t { font-weight:800; color:var(--clay-deep); min-width:64px; font-variant-numeric:tabular-nums; font-size:0.9rem; }
+  .slot.free { border-style:dashed; background:var(--surface-2); }
+  .slot.free .free-label { color:var(--ink-faint); font-weight:600; font-size:0.88rem; }
+  .slot.booked .col { line-height:1.3; min-width:0; }
+  .slot.booked b { font-size:0.92rem; }
+  .slot.booked small { color:var(--ink-faint); font-size:0.8rem; }
+  .slot .right { margin-left:auto; display:flex; gap:0.4rem; align-items:center; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="stat-grid">
+        <div class="stat"><div class="k">Today's bookings</div><div class="v tnum">7</div><div class="meta">2 slots still free</div></div>
+        <div class="stat"><div class="k">This week total</div><div class="v tnum">38</div><div class="meta">Across 2 doctors</div></div>
+        <div class="stat"><div class="k">Pending confirm</div><div class="v tnum">1</div><div class="meta">Bushra Naz · 11:30</div></div>
+        <div class="stat"><div class="k">Doctors in this week</div><div class="v tnum">2</div><div class="meta">Rabia · Imran</div></div>
+      </div>
+
+      <div class="section-title">
+        <h2 class="serif">Scheduler</h2>
+        <a href="book.html" class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Book appointment</a>
+      </div>
+
+      <div class="sched">
+        <!-- doctor picker -->
+        <div class="card card-pad">
+          <div class="eyebrow" style="margin-bottom:0.7rem">Doctors visiting now</div>
+          <div class="doc-pick" id="docPick"></div>
+          <hr class="divider" style="margin:1rem 0">
+          <p class="hint">Only doctors who've published availability for this week appear here. Others are visiting later.</p>
+        </div>
+
+        <!-- day schedule -->
+        <div class="card card-pad">
+          <div class="row between wrap-w gap-2" style="margin-bottom:0.5rem">
+            <div><b id="schedDoc" style="font-family:var(--font-d);font-size:1.15rem">Dr. Rabia Saleem</b><div class="faint" style="font-size:0.84rem">General Medicine · 9:00 AM – 1:00 PM</div></div>
+            <span class="badge badge-ok"><span class="dot"></span>Visiting 2–8 Jun</span>
+          </div>
+          <div class="daybar" id="dayBar"></div>
+          <div id="slotList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>window.SHELL = { role:'manager', active:'manager.html', title:'Scheduler', actions:'<a href="book.html" class="btn btn-primary btn-sm">+ Book</a>' };</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+  const visiting = DATA.doctors.filter(d=>d.availability && d.availability.soon);
+  document.getElementById('docPick').innerHTML = visiting.map((d,i)=>`
+    <button class="doc-opt ${i===0?'on':''}" data-name="${d.name}" data-spec="${d.spec}" data-hours="${d.availability.hours}" data-range="${d.availability.range}">
+      <span class="avatar sm ${d.tone}">${d.initials}</span>
+      <div class="col grow"><b>${d.name}</b><small>${d.spec}</small></div>
+      <span class="badge badge-ok" style="font-size:0.68rem">${d.availability.range.split(' ').slice(0,3).join(' ')}</span>
+    </button>`).join('');
+
+  const days = [['MON','2'],['TUE','3'],['WED','4'],['THU','5'],['FRI','6'],['SAT','7']];
+  document.getElementById('dayBar').innerHTML = days.map((d,i)=>`<button class="${i===4?'on':''}">${d[0]}<small>Jun ${d[1]}</small></button>`).join('');
+
+  // slot timeline (Rabia, Friday)
+  const slots = [
+    {t:'09:00', p:'Muhammad Akram', m:'54y · Male · BP follow-up', s:'confirmed'},
+    {t:'09:30', p:'Saima Bibi', m:'31y · Female · Fever', s:'confirmed'},
+    {t:'10:00', p:'Abdul Sattar', m:'67y · Male · Diabetes review', s:'waiting'},
+    {t:'10:30', p:'Razia Sultana', m:'45y · Female · Joint pain', s:'confirmed'},
+    {t:'11:00', free:true},
+    {t:'11:30', p:'Bushra Naz', m:'28y · Female · Pregnancy consult', s:'pending'},
+    {t:'12:00', p:'Ghulam Mustafa', m:'72y · Male · Weakness', s:'confirmed'},
+    {t:'12:30', free:true},
+  ];
+  const stColor = { confirmed:'badge-ok', waiting:'badge-warn', pending:'badge-neutral' };
+  function renderSlots(){
+    document.getElementById('slotList').innerHTML = slots.map(s => s.free ? `
+      <div class="slot free">
+        <span class="t">${s.t}</span>
+        <span class="free-label">Free slot</span>
+        <div class="right"><a href="book.html" class="btn btn-soft btn-sm">Book this slot</a></div>
+      </div>` : `
+      <div class="slot booked">
+        <span class="t">${s.t}</span>
+        <span class="avatar sm ${s.m.includes('Female')?'clay':'info'}">${s.p.split(' ').map(x=>x[0]).slice(0,2).join('')}</span>
+        <div class="col grow"><b>${s.p}</b><small>${s.m}</small></div>
+        <div class="right"><span class="badge ${stColor[s.s]}">${s.s}</span></div>
+      </div>`).join('');
+  }
+  renderSlots();
+
+  document.querySelectorAll('.doc-opt').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.doc-opt').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('schedDoc').textContent = b.dataset.name;
+  }));
+</script>
+</body>
+</html>

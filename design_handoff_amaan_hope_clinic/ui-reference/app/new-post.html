@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Post — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .post-layout { display:grid; grid-template-columns: 1fr 380px; gap:1.4rem; align-items:start; }
+  @media(max-width:920px){ .post-layout{ grid-template-columns:1fr; } }
+  .dropzone { border:2px dashed var(--line-strong); border-radius:var(--r-md); padding:2rem; text-align:center; background:var(--surface-2); cursor:pointer; transition:all 0.15s; }
+  .dropzone:hover { border-color:var(--primary); background:var(--primary-soft); }
+  .dropzone svg { width:34px;height:34px;color:var(--primary);margin:0 auto 0.6rem; }
+  .dropzone b { font-size:0.95rem; }
+  .dropzone small { color:var(--ink-faint); font-size:0.82rem; display:block; margin-top:0.2rem; }
+  .thumbs { display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.9rem; }
+  .thumb { width:84px; height:84px; border-radius:var(--r-sm); position:relative; }
+  .thumb .x { position:absolute; top:-6px; right:-6px; width:20px;height:20px;border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center;font-size:0.7rem; }
+  /* live preview */
+  .preview-card { border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line); background:var(--surface); }
+  .preview-card .ph { aspect-ratio:16/10; }
+  .preview-card .pb { padding:1.1rem 1.2rem 1.3rem; }
+  .preview-card h3 { font-family:var(--font-d); font-size:1.2rem; font-weight:600; margin-top:0.5rem; line-height:1.2; }
+  .preview-card p { color:var(--ink-soft); font-size:0.88rem; margin-top:0.4rem; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <a href="posts.html" style="font-size:0.85rem;font-weight:700;color:var(--ink-soft);display:inline-flex;gap:0.3rem;margin-bottom:1rem">← Back to posts</a>
+      <div class="post-layout">
+        <!-- editor -->
+        <div class="card card-pad">
+          <h2 style="font-family:var(--font-d);font-size:1.4rem;font-weight:600">Write a news post</h2>
+          <p class="muted" style="font-size:0.92rem;margin-bottom:1.4rem">Share an event or update. It will appear on the homepage news feed for everyone to see.</p>
+          <form id="postForm" class="col" style="gap:1.2rem">
+            <div class="field">
+              <label>Category</label>
+              <select class="select" id="fCat"><option>Health Camp</option><option>Madrassah</option><option>Donation</option><option>Announcement</option><option>Event</option></select>
+            </div>
+            <div class="field">
+              <label>Post title</label>
+              <input class="input" id="fTitle" placeholder="e.g. Free eye-screening camp treats 210 villagers">
+            </div>
+            <div class="field">
+              <label>Description</label>
+              <textarea class="textarea" id="fBody" rows="5" placeholder="Write at least one paragraph about what happened…" style="min-height:130px"></textarea>
+              <span class="hint">Tell the story — who, what, when, and the impact on the community.</span>
+            </div>
+            <div class="field">
+              <label>Photos</label>
+              <div class="dropzone" id="drop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                <b>Drag photos here or click to upload</b>
+                <small>JPG or PNG · at least one photo recommended</small>
+              </div>
+              <div class="thumbs" id="thumbs">
+                <div class="thumb ph">photo 1</div>
+                <div class="thumb ph">photo 2</div>
+              </div>
+            </div>
+            <div class="row gap-1" style="justify-content:flex-end;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" onclick="toast('Saved as draft')">Save draft</button>
+              <button type="submit" class="btn btn-primary">Publish to homepage</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- live preview -->
+        <div style="position:sticky;top:90px">
+          <div class="eyebrow" style="margin-bottom:0.7rem">Live preview · as shown on homepage</div>
+          <div class="preview-card">
+            <div class="ph" style="aspect-ratio:16/10">first photo</div>
+            <div class="pb">
+              <span class="badge badge-clay" id="pvCat">Health Camp</span>
+              <h3 id="pvTitle">Your post title appears here</h3>
+              <p id="pvBody">Your description will show as a short preview on the homepage, with the full story on the post page.</p>
+              <div class="post-meta" style="display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--ink-faint);margin-top:1rem">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                30 May 2026
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>window.SHELL = { role:'admin', active:'new-post.html', title:'New Post' };</script>
+<script src="../assets/shell.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  $('fCat').addEventListener('input', () => $('pvCat').textContent = $('fCat').value);
+  $('fTitle').addEventListener('input', () => $('pvTitle').textContent = $('fTitle').value || 'Your post title appears here');
+  $('fBody').addEventListener('input', () => $('pvBody').textContent = $('fBody').value || 'Your description will show as a short preview on the homepage, with the full story on the post page.');
+  $('drop').addEventListener('click', () => toast('Photo picker would open here'));
+  document.getElementById('postForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if(!$('fTitle').value){ $('fTitle').focus(); return; }
+    toast('Post published to homepage');
+    setTimeout(()=>{ window.location.href='posts.html'; }, 1400);
+  });
+</script>
+</body>
+</html>

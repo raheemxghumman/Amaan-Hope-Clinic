@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Student — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .reg { max-width:720px; }
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .field-row.three { grid-template-columns:1fr 0.7fr 1fr; }
+  @media(max-width:520px){ .field-row, .field-row.three { grid-template-columns:1fr; } }
+  .gender-pick, .prog-pick { display:flex; gap:0.5rem; flex-wrap:wrap; }
+  .gender-pick label, .prog-pick label { flex:1; cursor:pointer; min-width:90px; }
+  .gender-pick input, .prog-pick input { display:none; }
+  .gender-pick span { display:block; text-align:center; padding:0.65rem; border:1px solid var(--line-strong); border-radius:var(--r-sm); font-weight:700; font-size:0.9rem; color:var(--ink-soft); transition:all 0.15s; }
+  .gender-pick input:checked + span { border-color:var(--primary); background:var(--primary-soft); color:var(--primary-deep); }
+  .prog-pick span { display:block; padding:0.85rem 1rem; border:1px solid var(--line-strong); border-radius:var(--r-md); transition:all 0.15s; }
+  .prog-pick span b { display:block; font-size:0.92rem; }
+  .prog-pick span small { color:var(--ink-faint); font-size:0.78rem; }
+  .prog-pick input:checked + span { border-color:var(--primary); background:var(--primary-soft); }
+  .prog-pick input:checked + span b { color:var(--primary-deep); }
+  .step-label { font-family:var(--font-d); font-size:1.05rem; font-weight:600; margin:1.6rem 0 0.9rem; display:flex; align-items:center; gap:0.6rem; }
+  .step-label .n { width:24px;height:24px;border-radius:50%;background:var(--primary);color:white;display:grid;place-items:center;font-size:0.78rem;font-weight:800;font-family:var(--font-s); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <a href="madrassah-students.html" style="font-size:0.85rem;font-weight:700;color:var(--ink-soft);display:inline-flex;gap:0.3rem;margin-bottom:1rem">← Back to students</a>
+      <div class="reg card card-pad">
+        <h2 style="font-family:var(--font-d);font-size:1.4rem;font-weight:600">Register a new student</h2>
+        <p class="muted" style="font-size:0.92rem">Enrol a child into the madrassah. They'll appear in the roster and attendance register immediately.</p>
+
+        <form id="regForm">
+          <div class="step-label"><span class="n">1</span>Child's details</div>
+          <div class="col" style="gap:1rem">
+            <div class="field"><label>Full name</label><input class="input" id="cName" placeholder="e.g. Hassan Raza" required></div>
+            <div class="field-row three">
+              <div class="field"><label>Date of birth</label><input class="input" type="date" value="2017-05-12"></div>
+              <div class="field"><label>Age</label><input class="input" type="number" value="9" min="3" max="18"></div>
+              <div class="field"><label>Gender</label>
+                <div class="gender-pick">
+                  <label><input type="radio" name="g" value="Boy" checked><span>Boy</span></label>
+                  <label><input type="radio" name="g" value="Girl"><span>Girl</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-label"><span class="n">2</span>Guardian &amp; contact</div>
+          <div class="field-row">
+            <div class="field"><label>Guardian name</label><input class="input" placeholder="e.g. Raza Muhammad"></div>
+            <div class="field"><label>Phone number</label><input class="input" placeholder="03xx-xxxxxxx"></div>
+          </div>
+          <div class="field" style="margin-top:1rem"><label>Home address / area</label><input class="input" placeholder="Mohalla / street in Laar"></div>
+
+          <div class="step-label"><span class="n">3</span>Program</div>
+          <div class="prog-pick">
+            <label><input type="radio" name="p" value="Qaida"><span><b>Qaida</b><small>Beginners — learning to read</small></span></label>
+            <label><input type="radio" name="p" value="Nazra" checked><span><b>Nazra</b><small>Reading the full Qur'an</small></span></label>
+            <label><input type="radio" name="p" value="Hifz"><span><b>Hifz</b><small>Memorisation</small></span></label>
+          </div>
+
+          <hr class="divider" style="margin:1.6rem 0">
+          <div class="row gap-1" style="justify-content:flex-end;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" onclick="history.back()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Register student</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>
+  const u = (localStorage.getItem('ahc_user')||'qari.rehman');
+  const roleMap = { raheem:'admin', saira:'manager', 'qari.rehman':'teacher', rabia:'doctor', imran:'doctor' };
+  window.SHELL = { role: roleMap[u]||'teacher', active:'madrassah-register.html', title:'Register Student' };
+</script>
+<script src="../assets/shell.js"></script>
+<script>
+  document.getElementById('regForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('cName').value;
+    if(!name){ document.getElementById('cName').focus(); return; }
+    toast(name + ' registered successfully');
+    setTimeout(()=>{ window.location.href='madrassah-students.html'; }, 1400);
+  });
+</script>
+</body>
+</html>

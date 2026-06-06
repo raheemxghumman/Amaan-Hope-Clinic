@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Accounts — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .name-cell { display:flex; align-items:center; gap:0.7rem; }
+  .name-cell .col { line-height:1.25; }
+  .name-cell small { color:var(--ink-faint); font-size:0.78rem; }
+  .icon-btn { padding:0.45rem; color:var(--ink-faint); border-radius:8px; }
+  .icon-btn:hover { background:var(--surface-2); color:var(--ink); }
+  @media(max-width:760px){ .col-hide { display:none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="section-title">
+        <div><h2 class="serif">Staff accounts</h2><p class="faint" style="font-size:0.88rem">Everyone who can sign in to the system.</p></div>
+        <a href="new-user.html" class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Add account</a>
+      </div>
+      <div class="card">
+        <div class="scroll-x">
+          <table class="table">
+            <thead><tr><th>Person</th><th>Role</th><th class="col-hide">Username</th><th class="col-hide">Last active</th><th>Status</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>window.SHELL = { role:'admin', active:'users.html', title:'Staff Accounts' };</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+  const roleBadge = { 'Admin':'badge-info','Doctor':'badge-gold','Appointment Manager':'badge-ok','Madrassah Teacher':'badge-clay' };
+  document.getElementById('rows').innerHTML = DATA.users.map(u => `
+    <tr>
+      <td><div class="name-cell"><span class="avatar sm ${u.tone}">${u.name.replace('Dr. ','').split(' ').map(x=>x[0]).slice(0,2).join('')}</span>
+        <div class="col"><b style="font-size:0.9rem">${u.name}</b></div></div></td>
+      <td><span class="badge ${roleBadge[u.role]||'badge-neutral'}">${u.role}</span></td>
+      <td class="col-hide faint">${u.email}</td>
+      <td class="col-hide faint" style="font-size:0.85rem">${u.last}</td>
+      <td>${u.status==='active'?'<span class="badge badge-ok"><span class="dot"></span>Active</span>':'<span class="badge badge-warn">Invited</span>'}</td>
+      <td style="text-align:right"><button class="icon-btn" onclick="toast('Manage ${u.name.replace(/'/g,'')}')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg></button></td>
+    </tr>`).join('');
+</script>
+</body>
+</html>

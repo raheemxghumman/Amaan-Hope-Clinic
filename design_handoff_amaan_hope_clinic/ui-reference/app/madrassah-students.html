@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Students — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .stat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }
+  @media(max-width:900px){ .stat-grid{ grid-template-columns:1fr 1fr; } }
+  .toolbar { display:flex; gap:0.7rem; align-items:center; margin-bottom:1.1rem; flex-wrap:wrap; }
+  .toolbar .input-group { flex:1; min-width:200px; }
+  .att-bar { display:flex; align-items:center; gap:0.5rem; }
+  .att-bar .bar { width:54px; height:7px; background:var(--surface-2); border-radius:99px; overflow:hidden; }
+  .att-bar .bar > i { display:block; height:100%; border-radius:99px; }
+  .name-cell { display:flex; align-items:center; gap:0.7rem; }
+  .name-cell .col { line-height:1.25; }
+  .name-cell small { color:var(--ink-faint); font-size:0.78rem; }
+  .icon-btn { padding:0.45rem; color:var(--ink-faint); border-radius:8px; }
+  .icon-btn:hover { background:var(--surface-2); color:var(--ink); }
+  @media(max-width:760px){ .col-hide { display:none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="stat-grid">
+        <div class="stat"><div class="k">Total students</div><div class="v tnum">120</div><div class="meta">Boys 68 · Girls 52</div></div>
+        <div class="stat"><div class="k">Nazra</div><div class="v tnum">64</div><div class="meta">Reading the Qur'an</div></div>
+        <div class="stat"><div class="k">Qaida</div><div class="v tnum">38</div><div class="meta">Beginners</div></div>
+        <div class="stat"><div class="k">Hifz</div><div class="v tnum">18</div><div class="meta">Memorisation</div></div>
+      </div>
+
+      <div class="section-title"><h2 class="serif">Students</h2>
+        <a href="madrassah-register.html" class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Register student</a>
+      </div>
+
+      <div class="card">
+        <div class="card-pad" style="padding-bottom:0">
+          <div class="toolbar">
+            <div class="input-group">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input class="input" id="search" placeholder="Search by name or guardian…">
+            </div>
+            <select class="select" id="progFilter" style="width:auto"><option value="">All programs</option><option>Nazra</option><option>Qaida</option><option>Hifz</option></select>
+            <select class="select" id="genFilter" style="width:auto"><option value="">All</option><option value="M">Boys</option><option value="F">Girls</option></select>
+          </div>
+        </div>
+        <div class="scroll-x">
+          <table class="table">
+            <thead><tr>
+              <th>Student</th><th>Age</th><th class="col-hide">Program</th><th class="col-hide">Guardian</th><th class="col-hide">Phone</th><th>Attendance</th><th></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:0.9rem;font-size:0.85rem" id="count"></p>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>
+  const u = (localStorage.getItem('ahc_user')||'raheem');
+  const roleMap = { raheem:'admin', saira:'manager', 'qari.rehman':'teacher', rabia:'doctor', imran:'doctor' };
+  window.SHELL = { role: roleMap[u]||'teacher', active:'madrassah-students.html', title:'Madrassah Students' };
+</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+  const progTone = { Nazra:'', Qaida:'clay', Hifz:'gold' };
+  const progBadge = { Nazra:'badge-ok', Qaida:'badge-clay', Hifz:'badge-gold' };
+  function attColor(p){ return p>=90?'var(--ok)':p>=75?'var(--warn)':'var(--danger)'; }
+  function render(){
+    const q = document.getElementById('search').value.toLowerCase();
+    const prog = document.getElementById('progFilter').value;
+    const gen = document.getElementById('genFilter').value;
+    const list = DATA.students.filter(s =>
+      (!q || s.name.toLowerCase().includes(q) || s.guardian.toLowerCase().includes(q)) &&
+      (!prog || s.program===prog) && (!gen || s.gender===gen));
+    document.getElementById('rows').innerHTML = list.map(s => `
+      <tr>
+        <td><div class="name-cell"><span class="avatar sm ${progTone[s.program]}">${s.name.split(' ').map(x=>x[0]).slice(0,2).join('')}</span>
+          <div class="col"><b style="font-size:0.9rem">${s.name}</b><small>${s.gender==='M'?'Boy':'Girl'} · enrolled ${s.enrolled}</small></div></div></td>
+        <td class="tnum">${s.age}</td>
+        <td class="col-hide"><span class="badge ${progBadge[s.program]}">${s.program}</span></td>
+        <td class="col-hide">${s.guardian}</td>
+        <td class="col-hide tnum faint">${s.phone}</td>
+        <td><div class="att-bar"><div class="bar"><i style="width:${s.att}%;background:${attColor(s.att)}"></i></div><span class="tnum" style="font-size:0.82rem;font-weight:700">${s.att}%</span></div></td>
+        <td style="text-align:right"><button class="icon-btn" onclick="toast('Opening ${s.name.replace(/'/g,'')}\\'s profile')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg></button></td>
+      </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--ink-faint)">No students match your search.</td></tr>';
+    document.getElementById('count').textContent = `Showing ${list.length} of ${DATA.students.length} students (sample of 120).`;
+  }
+  ['search','progFilter','genFilter'].forEach(id => document.getElementById(id).addEventListener('input', render));
+  render();
+</script>
+</body>
+</html>

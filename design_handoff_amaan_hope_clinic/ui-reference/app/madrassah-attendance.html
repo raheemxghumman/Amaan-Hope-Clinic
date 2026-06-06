@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .att-top { display:flex; gap:0.8rem; align-items:center; flex-wrap:wrap; margin-bottom:1.2rem; }
+  .att-top .grow { flex:1; }
+  .sum-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.8rem; margin-bottom:1.4rem; }
+  .sum { padding:1rem 1.2rem; border-radius:var(--r-md); border:1px solid var(--line); background:var(--surface); }
+  .sum .n { font-family:var(--font-d); font-size:1.9rem; font-weight:600; line-height:1; }
+  .sum .l { font-size:0.8rem; font-weight:700; color:var(--ink-soft); margin-top:0.3rem; display:flex; align-items:center; gap:0.4rem; }
+  .sum .l .dot { width:8px;height:8px;border-radius:50%; }
+  .att-row { display:flex; align-items:center; gap:0.9rem; padding:0.7rem 0; border-bottom:1px solid var(--line); }
+  .att-row:last-child { border:none; }
+  .att-row .col { line-height:1.25; min-width:0; flex:1; }
+  .att-row b { font-size:0.92rem; }
+  .att-row small { color:var(--ink-faint); font-size:0.78rem; }
+  .att-seg { display:inline-flex; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-pill); padding:3px; gap:2px; flex:none; }
+  .att-seg button { padding:0.4rem 0.8rem; border-radius:var(--r-pill); font-size:0.8rem; font-weight:800; color:var(--ink-faint); transition:all 0.12s; }
+  .att-seg button.on.p { background:var(--ok); color:white; }
+  .att-seg button.on.a { background:var(--danger); color:white; }
+  .att-seg button.on.l { background:var(--warn); color:white; }
+  @media(max-width:560px){ .att-seg button { padding:0.4rem 0.6rem; } .att-row small{ display:none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="att-top">
+        <div>
+          <h2 class="serif" style="font-size:1.4rem;font-weight:600">Attendance register</h2>
+          <p class="faint" style="font-size:0.88rem">Mark today's evening class · after Asr</p>
+        </div>
+        <div class="grow"></div>
+        <input class="input" type="date" value="2026-05-30" style="width:auto">
+        <select class="select" id="progFilter" style="width:auto"><option value="">All programs</option><option>Nazra</option><option>Qaida</option><option>Hifz</option></select>
+      </div>
+
+      <div class="sum-grid">
+        <div class="sum"><div class="n tnum" id="cPresent" style="color:var(--ok)">0</div><div class="l"><span class="dot" style="background:var(--ok)"></span>Present</div></div>
+        <div class="sum"><div class="n tnum" id="cAbsent" style="color:var(--danger)">0</div><div class="l"><span class="dot" style="background:var(--danger)"></span>Absent</div></div>
+        <div class="sum"><div class="n tnum" id="cLeave" style="color:var(--warn)">0</div><div class="l"><span class="dot" style="background:var(--warn)"></span>On leave</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-pad" style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)">
+          <b style="font-family:var(--font-d);font-size:1.1rem" id="listTitle">Today's register</b>
+          <button class="btn btn-soft btn-sm" onclick="markAll()">Mark all present</button>
+        </div>
+        <div class="card-pad" id="attList"></div>
+      </div>
+
+      <div class="row gap-1" style="justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap">
+        <button class="btn btn-ghost" onclick="toast('Draft saved')">Save draft</button>
+        <button class="btn btn-primary" onclick="toast('Attendance submitted for 30 May')">Submit attendance</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>
+  const u = (localStorage.getItem('ahc_user')||'qari.rehman');
+  const roleMap = { raheem:'admin', saira:'manager', 'qari.rehman':'teacher', rabia:'doctor', imran:'doctor' };
+  window.SHELL = { role: roleMap[u]||'teacher', active:'madrassah-attendance.html', title:'Attendance' };
+</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+  const progTone = { Nazra:'', Qaida:'clay', Hifz:'gold' };
+  // seed status: most present, a couple absent/leave
+  const state = {};
+  DATA.students.forEach((s,i)=> state[s.id] = i===7?'a' : i===3?'l' : 'p');
+
+  function counts(){
+    let p=0,a=0,l=0; Object.values(state).forEach(v=>{ if(v==='p')p++; else if(v==='a')a++; else l++; });
+    document.getElementById('cPresent').textContent=p;
+    document.getElementById('cAbsent').textContent=a;
+    document.getElementById('cLeave').textContent=l;
+  }
+  function render(){
+    const prog = document.getElementById('progFilter').value;
+    const list = DATA.students.filter(s=>!prog||s.program===prog);
+    document.getElementById('attList').innerHTML = list.map(s => `
+      <div class="att-row">
+        <span class="avatar sm ${progTone[s.program]}">${s.name.split(' ').map(x=>x[0]).slice(0,2).join('')}</span>
+        <div class="col"><b>${s.name}</b><small>${s.age}y · ${s.program} · ${s.gender==='M'?'Boy':'Girl'}</small></div>
+        <div class="att-seg" data-id="${s.id}">
+          <button class="p ${state[s.id]==='p'?'on':''}" data-v="p">Present</button>
+          <button class="a ${state[s.id]==='a'?'on':''}" data-v="a">Absent</button>
+          <button class="l ${state[s.id]==='l'?'on':''}" data-v="l">Leave</button>
+        </div>
+      </div>`).join('');
+    document.querySelectorAll('.att-seg').forEach(seg => {
+      seg.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+        state[seg.dataset.id] = btn.dataset.v;
+        seg.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+        btn.classList.add('on'); counts();
+      }));
+    });
+  }
+  window.markAll = function(){ Object.keys(state).forEach(k=>state[k]='p'); render(); counts(); toast('All marked present'); };
+  document.getElementById('progFilter').addEventListener('change', render);
+  render(); counts();
+</script>
+</body>
+</html>

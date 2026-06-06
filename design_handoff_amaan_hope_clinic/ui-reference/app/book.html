@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment — Amaan Hope Clinic</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .book { display:grid; grid-template-columns: 1fr 340px; gap:1.4rem; align-items:start; }
+  @media(max-width:900px){ .book{ grid-template-columns:1fr; } }
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .field-row.three { grid-template-columns: 1.4fr 0.7fr 1fr; }
+  @media(max-width:520px){ .field-row, .field-row.three { grid-template-columns:1fr; } }
+  .gender-pick { display:flex; gap:0.5rem; }
+  .gender-pick label { flex:1; cursor:pointer; }
+  .gender-pick input { display:none; }
+  .gender-pick span { display:block; text-align:center; padding:0.65rem; border:1px solid var(--line-strong); border-radius:var(--r-sm); font-weight:700; font-size:0.9rem; color:var(--ink-soft); transition:all 0.15s; }
+  .gender-pick input:checked + span { border-color:var(--primary); background:var(--primary-soft); color:var(--primary-deep); }
+  .slot-pick { display:grid; grid-template-columns:repeat(4,1fr); gap:0.5rem; }
+  @media(max-width:520px){ .slot-pick{ grid-template-columns:repeat(3,1fr); } }
+  .slot-pick label { cursor:pointer; }
+  .slot-pick input { display:none; }
+  .slot-pick span { display:block; text-align:center; padding:0.55rem 0.3rem; border:1px solid var(--line-strong); border-radius:var(--r-sm); font-weight:700; font-size:0.84rem; color:var(--ink); transition:all 0.15s; font-variant-numeric:tabular-nums; }
+  .slot-pick input:checked + span { border-color:var(--primary); background:var(--primary); color:white; }
+  .slot-pick input:disabled + span { opacity:0.4; text-decoration:line-through; cursor:not-allowed; background:var(--surface-2); }
+  .summary .row-sum { display:flex; justify-content:space-between; padding:0.55rem 0; border-bottom:1px solid var(--line); font-size:0.9rem; }
+  .summary .row-sum:last-child { border:none; }
+  .summary .row-sum .lbl { color:var(--ink-faint); }
+  .summary .row-sum .val { font-weight:700; text-align:right; }
+  .note { display:flex; gap:0.6rem; padding:0.9rem 1rem; background:var(--primary-soft); border-radius:var(--r-md); font-size:0.84rem; color:var(--primary-deep); line-height:1.45; }
+  .note svg { width:18px;height:18px;flex:none;margin-top:1px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <a href="manager.html" style="font-size:0.85rem;font-weight:700;color:var(--ink-soft);display:inline-flex;gap:0.3rem;margin-bottom:1rem">← Back to scheduler</a>
+      <form class="book" id="bookForm">
+        <!-- form -->
+        <div class="card card-pad">
+          <h2 style="font-family:var(--font-d);font-size:1.35rem;font-weight:600">New appointment</h2>
+          <p class="muted" style="margin-bottom:1.4rem;font-size:0.92rem">This will appear instantly in the doctor's panel with all the details below.</p>
+
+          <div class="eyebrow" style="margin-bottom:0.8rem">Patient details</div>
+          <div class="col" style="gap:1rem">
+            <div class="field"><label>Full name</label><input class="input" id="pName" placeholder="e.g. Muhammad Akram" required></div>
+            <div class="field-row three">
+              <div class="field"><label>Phone number</label><input class="input" id="pPhone" placeholder="03xx-xxxxxxx"></div>
+              <div class="field"><label>Age</label><input class="input" id="pAge" type="number" min="0" placeholder="—"></div>
+              <div class="field"><label>Gender</label>
+                <div class="gender-pick">
+                  <label><input type="radio" name="g" value="Male" checked><span>Male</span></label>
+                  <label><input type="radio" name="g" value="Female"><span>Female</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="field"><label>Reason for visit</label><textarea class="textarea" id="pReason" placeholder="Brief reason or symptoms — helps the doctor prepare."></textarea></div>
+          </div>
+
+          <hr class="divider" style="margin:1.5rem 0">
+          <div class="eyebrow" style="margin-bottom:0.8rem">Doctor &amp; time</div>
+          <div class="field-row">
+            <div class="field"><label>Doctor</label>
+              <select class="select" id="pDoc"></select>
+            </div>
+            <div class="field"><label>Day</label>
+              <select class="select" id="pDay">
+                <option>Mon, 2 Jun</option><option>Tue, 3 Jun</option><option>Wed, 4 Jun</option>
+                <option>Thu, 5 Jun</option><option selected>Fri, 6 Jun</option><option>Sat, 7 Jun</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top:1rem">
+            <label>Available time slots</label>
+            <div class="slot-pick" id="slotPick">
+              <label><input type="radio" name="slot" disabled><span>09:00</span></label>
+              <label><input type="radio" name="slot" disabled><span>09:30</span></label>
+              <label><input type="radio" name="slot" disabled><span>10:00</span></label>
+              <label><input type="radio" name="slot" disabled><span>10:30</span></label>
+              <label><input type="radio" name="slot" value="11:00" checked><span>11:00</span></label>
+              <label><input type="radio" name="slot" disabled><span>11:30</span></label>
+              <label><input type="radio" name="slot" disabled><span>12:00</span></label>
+              <label><input type="radio" name="slot" value="12:30"><span>12:30</span></label>
+            </div>
+            <span class="hint">Greyed slots are already booked.</span>
+          </div>
+        </div>
+
+        <!-- summary -->
+        <div class="card card-pad summary" style="position:sticky;top:90px">
+          <h3 style="font-family:var(--font-d);font-size:1.15rem;font-weight:600">Booking summary</h3>
+          <div style="margin:1rem 0">
+            <div class="row-sum"><span class="lbl">Patient</span><span class="val" id="sName">—</span></div>
+            <div class="row-sum"><span class="lbl">Age / Gender</span><span class="val" id="sAge">—</span></div>
+            <div class="row-sum"><span class="lbl">Doctor</span><span class="val" id="sDoc">Dr. Rabia Saleem</span></div>
+            <div class="row-sum"><span class="lbl">Date &amp; time</span><span class="val" id="sWhen">Fri, 6 Jun · 11:00</span></div>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            The doctor is automatically notified and the slot is reserved.
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:1.2rem">Confirm booking</button>
+          <button type="button" class="btn btn-ghost btn-block" style="margin-top:0.6rem" onclick="history.back()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>window.SHELL = { role:'manager', active:'book.html', title:'Book Appointment' };</script>
+<script src="../assets/data.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+  const visiting = DATA.doctors.filter(d=>d.availability && d.availability.soon);
+  document.getElementById('pDoc').innerHTML = visiting.map(d=>`<option>${d.name} — ${d.spec}</option>`).join('');
+
+  const $ = id => document.getElementById(id);
+  function sync(){
+    $('sName').textContent = $('pName').value || '—';
+    const age = $('pAge').value, g = document.querySelector('input[name=g]:checked').value;
+    $('sAge').textContent = (age?age+'y':'—') + ' · ' + g;
+    $('sDoc').textContent = $('pDoc').value.split(' — ')[0];
+    const slot = document.querySelector('input[name=slot]:checked');
+    $('sWhen').textContent = $('pDay').value + ' · ' + (slot? slot.value : '—');
+  }
+  document.getElementById('bookForm').addEventListener('input', sync);
+  document.getElementById('bookForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if(!$('pName').value){ $('pName').focus(); return; }
+    toast('Appointment booked — added to ' + $('pDoc').value.split(' — ')[0] + "'s panel");
+    setTimeout(()=>{ window.location.href='manager.html'; }, 1400);
+  });
+  sync();
+</script>
+</body>
+</html>
